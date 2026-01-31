@@ -1,0 +1,185 @@
+{
+  "version": "1.2",
+  "description": "Smart Task Manager - Sample Data",
+  "categories": [
+    {
+      "id": "work",
+      "name": "Work",
+      "icon": "fas fa-briefcase",
+      "color": "#6366f1",
+      "description": "Professional and work-related tasks"
+    },
+    {
+      "id": "personal",
+      "name": "Personal",
+      "icon": "fas fa-user",
+      "color": "#10b981",
+      "description": "Personal and family tasks"
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "icon": "fas fa-heart",
+      "color": "#ef4444",
+      "description": "Health and wellness activities"
+    },
+    {
+      "id": "learning",
+      "name": "Learning",
+      "icon": "fas fa-graduation-cap",
+      "color": "#8b5cf6",
+      "description": "Educational and skill development"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "icon": "fas fa-money-bill-wave",
+      "color": "#f59e0b",
+      "description": "Financial planning and management"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "icon": "fas fa-ellipsis-h",
+      "color": "#6b7280",
+      "description": "Miscellaneous tasks"
+    }
+  ],
+  "priorityLevels": [
+    {
+      "id": "high",
+      "name": "High",
+      "color": "#ef4444",
+      "scoreRange": [70, 100],
+      "description": "Urgent and important tasks that need immediate attention"
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "color": "#f59e0b",
+      "scoreRange": [40, 69],
+      "description": "Important but not urgent tasks"
+    },
+    {
+      "id": "low",
+      "name": "Low",
+      "color": "#10b981",
+      "scoreRange": [0, 39],
+      "description": "Tasks that can be done later or delegated"
+    }
+  ],
+  "defaultSettings": {
+    "theme": "auto",
+    "autoSave": true,
+    "notifications": true,
+    "deadlineWeight": 30,
+    "urgencyWeight": 30,
+    "defaultPriorityFactors": {
+      "urgency": 5,
+      "importance": 5,
+      "effort": 5,
+      "impact": 5
+    }
+  },
+  "aiKeywords": {
+    "urgent": ["urgent", "asap", "immediately", "now", "today", "emergency", "critical", "deadline", "rush", "quick", "fast", "pressing"],
+    "important": ["important", "crucial", "essential", "vital", "priority", "key", "major", "significant", "necessary", "critical", "urgent"],
+    "easy": ["easy", "simple", "quick", "fast", "minor", "small", "brief", "minimal", "straightforward", "effortless"],
+    "hard": ["difficult", "complex", "challenging", "time-consuming", "extensive", "major", "detailed", "complicated", "involved", "demanding"]
+  },
+  "sampleTasks": [
+    {
+      "title": "Complete quarterly report",
+      "description": "Finish the Q4 financial report and prepare presentation for stakeholders",
+      "category": "work",
+      "deadlineOffset": 2,
+      "priorityFactors": {
+        "urgency": 8,
+        "importance": 9,
+        "effort": 7,
+        "impact": 8
+      },
+      "tags": ["report", "finance", "presentation"]
+    },
+    {
+      "title": "Morning workout session",
+      "description": "30 minutes of cardio and strength training",
+      "category": "health",
+      "deadlineOffset": 0,
+      "priorityFactors": {
+        "urgency": 6,
+        "importance": 8,
+        "effort": 5,
+        "impact": 7
+      },
+      "tags": ["exercise", "health", "routine"]
+    },
+    {
+      "title": "Learn new JavaScript framework",
+      "description": "Complete introductory course on React or Vue.js",
+      "category": "learning",
+      "deadlineOffset": 14,
+      "priorityFactors": {
+        "urgency": 4,
+        "importance": 7,
+        "effort": 8,
+        "impact": 9
+      },
+      "tags": ["learning", "programming", "skills"]
+    },
+    {
+      "title": "Plan monthly budget",
+      "description": "Review expenses and create budget for next month",
+      "category": "finance",
+      "deadlineOffset": 3,
+      "priorityFactors": {
+        "urgency": 5,
+        "importance": 8,
+        "effort": 4,
+        "impact": 8
+      },
+      "tags": ["finance", "budget", "planning"]
+    },
+    {
+      "title": "Organize digital files",
+      "description": "Clean up desktop and organize documents into folders",
+      "category": "personal",
+      "deadlineOffset": 7,
+      "priorityFactors": {
+        "urgency": 3,
+        "importance": 5,
+        "effort": 6,
+        "impact": 4
+      },
+      "tags": ["organization", "digital", "cleanup"]
+    }
+  ],
+  "analyticsFormulas": {
+    "priorityScore": "(urgency * 0.3) + (importance * 0.25) + (impact * 0.25) - (effort * 0.15) + deadlineBonus",
+    "deadlineBonus": {
+      "overdue": 30,
+      "tomorrow": 20,
+      "3days": 15,
+      "week": 8
+    },
+    "productivityScore": "(completionRate * 0.6) + (averagePriorityScore * 0.4)"
+  },
+  "insightTemplates": [
+    {
+      "condition": "completionRate < 30",
+      "message": "Your completion rate is low. Try breaking down large tasks into smaller, manageable ones."
+    },
+    {
+      "condition": "completionRate > 70",
+      "message": "Great job! You're completing most of your tasks. Keep up the momentum!"
+    },
+    {
+      "condition": "highPriorityTasks > totalTasks * 0.4",
+      "message": "You have many high-priority tasks. Consider if some can be delegated or broken down."
+    },
+    {
+      "condition": "tasksWithDeadlines < totalTasks * 0.3",
+      "message": "Only a few tasks have deadlines. Adding deadlines can help with prioritization."
+    }
+  ]
+}
